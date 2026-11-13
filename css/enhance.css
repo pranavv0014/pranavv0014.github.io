@@ -1,0 +1,38 @@
+/* ===== Enhancement layer: richer colour + motion (safe to delete) ===== */
+:root{--accent-3:hsl(168 78% 38%);--grad:linear-gradient(120deg,var(--accent),var(--accent-2),var(--accent-3),var(--accent));--grad-size:300% 100%}
+body.dark{--accent-3:hsl(168 80% 55%)}
+/* animated gradient text and progress bar */
+.hero-name,.typed-role{background:var(--grad);background-size:var(--grad-size);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shiftGrad 8s linear infinite}
+.progress{background:var(--grad)!important;background-size:var(--grad-size);animation:shiftGrad 6s linear infinite}
+@keyframes shiftGrad{to{background-position:300% 50%}}
+/* aurora orbs: colour cycling + slow float */
+.orb{animation-name:drift1,hue;animation-duration:18s,14s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}
+.orb.o2{animation-name:drift2,hue}
+@keyframes hue{to{filter:hue-rotate(60deg) blur(2px)}}
+/* spotlight that follows the cursor */
+.spot-glow{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--glow),transparent 70%);mix-blend-mode:soft-light}
+body.has-pointer .spot-glow{opacity:1}
+/* 3D tilt cards with moving shine */
+.tilt{transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateZ(0);transition:transform .25s ease-out,box-shadow .3s;will-change:transform;position:relative}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--sx,50%) var(--sy,50%),hsl(0 0% 100% / .22),transparent 65%)}
+.tilt:hover{box-shadow:0 22px 50px var(--glow)}.tilt:hover::after{opacity:1}
+/* rotating gradient border on the call-to-action box */
+.cta-box{position:relative;isolation:isolate}
+.cta-box::before{content:"";position:absolute;inset:-2px;z-index:-1;border-radius:inherit;background:conic-gradient(from var(--ang,0deg),var(--accent),var(--accent-2),var(--accent-3),var(--accent));animation:spinBorder 6s linear infinite;filter:blur(.5px)}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spinBorder{to{--ang:360deg}}
+/* buttons and pills: shine sweep + lift */
+.pill,.cta{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.pill::before,.cta::before{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,hsl(0 0% 100% / .45),transparent);transform:skewX(-20deg);transition:left .6s}
+.pill:hover::before,.cta:hover::before{left:130%}
+.pill:hover,.cta:hover{transform:translateY(-3px);box-shadow:0 12px 26px var(--glow)}
+.soc{transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .3s,color .3s}.soc:hover{transform:translateY(-5px) rotate(-8deg) scale(1.12)}
+/* photo ring pulse */
+.photo-wrap{animation:ringPulse 3.5s ease-in-out infinite}
+@keyframes ringPulse{0%,100%{box-shadow:0 0 0 0 var(--glow)}50%{box-shadow:0 0 0 18px transparent}}
+/* section heading underline draws in */
+.block-head h2{position:relative;display:inline-block}
+.block-head h2::after{content:"";position:absolute;left:0;bottom:-6px;height:3px;width:0;border-radius:3px;background:var(--grad);background-size:var(--grad-size);transition:width .9s .2s cubic-bezier(.2,.8,.2,1)}
+.block-head.in h2::after{width:100%}
+@media (prefers-reduced-motion:reduce){.hero-name,.typed-role,.progress,.orb,.cta-box::before,.photo-wrap{animation:none!important}.tilt{transform:none!important}.spot-glow{display:none}}
+@media (hover:none){.spot-glow{display:none}.tilt{transform:none!important}}
