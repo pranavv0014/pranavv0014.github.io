@@ -5,7 +5,7 @@ const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 /* ---------- content (from the resume) ---------- */
 const skills = [
-  { icon:"bx-shield-quarter", title:"Cybersecurity", sub:"Security testing fundamentals", items:["Web Application Security","SQL Injection","Network Scanning","Security Testing"] },
+  { icon:"bx-shield-quarter", title:"Cybersecurity", sub:"Security testing fundamentals", items:["Web Application Security","SQL Injection (lab practice)","Network Scanning","Security Reporting"] },
   { icon:"bx-network-chart", title:"Networking", sub:"Protocols and traffic analysis", items:["TCP/IP","DNS","HTTP","ICMP","Network Traffic Analysis"] },
   { icon:"bx-code-alt", title:"Programming", sub:"Core languages and concepts", items:["Python","Object-Oriented Programming","SQL"] },
   { icon:"bx-terminal", title:"Operating Systems and Tools", sub:"Linux and security tooling", items:["Linux","Nmap","Wireshark","Burp Suite"] },
@@ -14,9 +14,12 @@ const skills = [
 ];
 
 const projects = [
-  { icon:"bx-bug", c:["#ff7a59","#d6336c"], badge:"Security lab", cat:"Web Application Security", title:"Web Application Security Testing",
-    text:"Basic web application security testing in a controlled lab using Burp Suite. Intercepted HTTP requests and responses and examined parameters, headers, cookies and server responses to understand web communication and identify basic security issues.",
-    tech:["Burp Suite","HTTP","Cookies","Headers"] },
+  { icon:"bx-file-find", c:["#0d9488","#0e7490"], badge:"Sanitized case study", cat:"Vulnerability Assessment", title:"Web Application Vulnerability Assessment",
+    text:"Automated Burp Scanner assessment of a third-party application in a controlled environment. Documented scanner observations, severity and confidence, remediation recommendations, and validation limitations. Findings have not been manually confirmed.",
+    tech:["Burp Scanner","VAPT","Reporting","Remediation"], url:"https://github.com/pranavv0014/Web-Application-Vulnerability-Assessment", id:"proj-assessment" },
+  { icon:"bx-bug", c:["#ff7a59","#d6336c"], badge:"Learning in progress", cat:"Web Application Security", title:"PortSwigger Web Security Academy — SQL Injection",
+    text:"Practicing SQL injection in authorized PortSwigger Academy labs using Burp Suite Community Edition. I am completing the SQL injection module and documenting observations, security impact and prevention.",
+    tech:["Burp Suite","SQL Injection","HTTP","PortSwigger"] },
   { icon:"bx-radar", c:["#14b8a6","#0e7490"], badge:"Security lab", cat:"Network Security", title:"Nmap Network Scanning Project",
     text:"Network scanning and enumeration in a controlled lab to identify open ports, services and potential security exposures. Analyzed SYN, service-version and OS detection results to understand network services, attack surfaces and security risks.",
     tech:["Nmap","TCP/IP","Enumeration","OS detection"] },
@@ -25,7 +28,10 @@ const projects = [
     tech:["Wireshark","TCP","UDP","DNS","ICMP"] },
   { icon:"bx-wallet", c:["#6d5dfc","#3b2fc9"], badge:"Python project", cat:"Command-line Application", title:"Personal Expense Tracker",
     text:"Command-line expense tracker with expense management, category-based search and spending summaries. Implemented JSON-based persistent storage with input validation and exception handling, using a modular structure that separates models, application logic and data storage.",
-    tech:["Python","OOP","JSON"], url:"https://github.com/pranavv0014", id:"proj-github" },
+    tech:["Python","OOP","JSON"], url:"https://github.com/pranavv0014/personal-expense-tracker", id:"proj-expense" },
+  { icon:"bx-support", c:["#0ea5e9","#1d4ed8"], badge:"Python project", cat:"IT Operations", title:"IT Help Desk Ticket Management System",
+    text:"Python command-line ticket workflow with issue intake, priorities, searching, deletion and JSON persistence. New tickets start as open and unassigned; assignment and status changes are future enhancements.",
+    tech:["Python","OOP","JSON","Ticket triage"], url:"https://github.com/pranavv0014/it-helpdesk-ticket-system", id:"proj-helpdesk" },
   { icon:"bx-data", c:["#f59e0b","#b45309"], badge:"Python project", cat:"Automation", title:"Web Scraping Using Python",
     text:"Python-based web scraping tool built with BeautifulSoup and Requests to extract and analyze website data. Automated data collection and storage to improve data accuracy and reduce manual effort.",
     tech:["Python","BeautifulSoup","Requests"] }
@@ -74,7 +80,7 @@ if (typeof Swiper !== "undefined") {
 }
 
 /* ---------- typing effect ---------- */
-const roles = ["a Cybersecurity Enthusiast", "a Network Traffic Analyst", "a Python Developer", "an Entry-Level Security Learner"];
+const roles = ["an Aspiring Cybersecurity Analyst", "a Web Security Learner", "a Network Security Learner", "a Python Developer"];
 if (calm || typeof Typed === "undefined") $("#typed-role").textContent = roles[0];
 else new Typed("#typed-role", { strings: roles, loop: true, typeSpeed: 100, backSpeed: 80, backDelay: 2000 });
 
